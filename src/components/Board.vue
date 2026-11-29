@@ -470,7 +470,7 @@
     if (selection.w == -1 || selection.h == -1) return;
 
     getPixels(selection.x, selection.y, selection.x+selection.w, selection.y+selection.h, (x, y) => {
-      if (!transperent.includes(selection.data[i])) setPixel(x, y, selection.data[i], prev);
+      if (selection.data[i] && !transperent.includes(selection.data[i])) setPixel(x, y, selection.data[i], prev);
       i++;
     });
     if (!prev) historyUpdate();
@@ -881,6 +881,11 @@
         historyUpdate();
         break;
       case "Undo":
+        if (selection.w != -1 && selection.inMove) {
+          clearPrev();
+          pasteSelection();
+          deselect();
+        }
         layers.value[currentLayer.value].undo();
         render();
         break;
@@ -890,9 +895,10 @@
         break;
       case "Deselect":
         deselect();
+        historyUpdate();
         break;
       case "Apply Transform":
-        if (selection.w != -1 && selection.h != -1) {
+        if (selection.w != -1 && selection.inMove) {
           clearPrev();
           placeSelection();
           deselect();
@@ -901,6 +907,7 @@
       case "Cut":
         copySelection();
         cutSelection();
+        historyUpdate();
         break;
       case "Copy":
         copySelection();
