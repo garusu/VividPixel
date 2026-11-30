@@ -514,9 +514,35 @@
   function deselect() {
     if (selection.inMove) {
       clearPrev();
+      placeSelection();
     }
 
     Object.assign(selection, { x: 0, y: 0, w: -1, h: -1, data: [] });
+  }
+
+  function selectionRotate90() {
+    let pasteAfterRotate = false;
+
+    if (!selection.inMove) {
+      cutSelection();
+      pasteAfterRotate = true;
+    }
+
+    const newSelectin = {
+      w: selection.h,
+      h: selection.w,
+      data: []
+    };
+
+    getPixels(0, 0, selection.w, selection.h, (x, y) => {
+      const oldIndex = y * (selection.w+1) + x;
+      const newIndex = x * (selection.h+1) + (selection.h - y);
+
+      newSelectin.data[newIndex] = selection.data[oldIndex];
+    });
+
+    Object.assign(selection, newSelectin);
+    placeSelection(!pasteAfterRotate);
   }
 
   function drawLine(x0, y0, x1, y1, color, prev=false) {
