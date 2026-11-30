@@ -443,7 +443,6 @@
 
     Object.assign(selection, { x: selection.oldX+dx, y: selection.oldY+dy });
 
-    clearPrev();
     placeSelection(true);
   }
 
@@ -451,7 +450,6 @@
     selection.data = [];
 
     if (selection.inMove) {
-      clearPrev();
       deselect();
     } else {
       getPixels(selection.x, selection.y, selection.x+selection.w, selection.y+selection.h, (x, y) => {
@@ -833,7 +831,7 @@
     if (selection.inMove && value != 3) {
       clearPrev();
       placeSelection();
-      deselect();   
+      deselect();
     }
   });
 
@@ -943,6 +941,9 @@
           selectedTool.value = 3;
           pasteSelection();
         }
+        break;
+      case "Rotate 90deg":
+        selectionRotate90();
         break;
       case "Zoom Out":
         canvasScale.value = Math.max(canvasScale.value - 0.2, minCanvasScale);

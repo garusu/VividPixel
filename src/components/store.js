@@ -61,7 +61,8 @@ export const menuItems = [
     ["Deselect", "Ctrl + D"],
     ["Cut", "Ctrl + X"],
     ["Copy", "Ctrl + C"],
-    ["Paste", "Ctrl + V"]
+    ["Paste", "Ctrl + V"],
+    ["Rotate 90deg", "Ctrl + R"]
   ],
   ["View", 
     ["Zoom In", "Ctrl + Add"], 
