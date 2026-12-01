@@ -58,6 +58,7 @@ export const menuItems = [
   ],
   ["Select", 
     ["Apply Transform", "Enter"],
+    ["Select All", "Ctrl + A"],
     ["Deselect", "Ctrl + D"],
     ["Cut", "Ctrl + X"],
     ["Copy", "Ctrl + C"],

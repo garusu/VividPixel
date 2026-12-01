@@ -928,6 +928,9 @@
           deselect();
         }
         break;
+      case "Select All":
+        setSelection(0, 0, canvasWidth.value-1, canvasHeight.value-1);
+        break;
       case "Cut":
         copySelection();
         cutSelection();
