@@ -490,7 +490,7 @@
   }
 
   function copySelection() {
-    if (selection.x == -1 || selection.y == -1) return;
+    if (selection.w == -1) return;
     saveSelection.x = selection.x;
     saveSelection.y = selection.y;
     saveSelection.w = selection.w;
@@ -519,11 +519,9 @@
   }
 
   function selectionRotate90() {
-    let pasteAfterRotate = false;
-
     if (!selection.inMove) {
       cutSelection();
-      pasteAfterRotate = true;
+      selection.inMove = true;
     }
 
     const newSelectin = {
@@ -540,7 +538,7 @@
     });
 
     Object.assign(selection, newSelectin);
-    placeSelection(!pasteAfterRotate);
+    placeSelection();
   }
 
   function drawLine(x0, y0, x1, y1, color, prev=false) {
@@ -907,7 +905,6 @@
       case "Undo":
         if (selection.w != -1 && selection.inMove) {
           clearPrev();
-          pasteSelection();
           deselect();
         }
         layers.value[currentLayer.value].undo();
