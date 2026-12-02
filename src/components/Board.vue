@@ -538,7 +538,7 @@
     });
 
     Object.assign(selection, newSelectin);
-    placeSelection();
+    placeSelection(true);
   }
 
   function drawLine(x0, y0, x1, y1, color, prev=false) {
