@@ -437,6 +437,10 @@
     Object.assign(selection, { x, y, w, h, data, inMove });
   }
 
+  function selectAll() {
+    setSelection(0, 0, canvasWidth.value-1, canvasHeight.value-1);
+  }
+
   function moveSelection(x0, y0, x1, y1) {
     const dx = x1 - x0;
     const dy = y1 - y0;
@@ -449,6 +453,11 @@
   function cutSelection() {
     selection.data = [];
 
+    if (selection.w == -1) {
+      layers.value[currentLayer.value].softReset();
+      render();
+      historyUpdate();
+    }
     if (selection.inMove) {
       deselect();
     } else {
@@ -465,7 +474,7 @@
   function placeSelection(prev=false) {
     let i = 0;
 
-    if (selection.w == -1 || selection.h == -1) return;
+    if (selection.w == -1) return;
 
     getPixels(selection.x, selection.y, selection.x+selection.w, selection.y+selection.h, (x, y) => {
       if (selection.data[i] && !transperent.includes(selection.data[i])) setPixel(x, y, selection.data[i], prev);
@@ -490,22 +499,33 @@
   }
 
   function copySelection() {
-    if (selection.w == -1) return;
-    saveSelection.x = selection.x;
-    saveSelection.y = selection.y;
-    saveSelection.w = selection.w;
-    saveSelection.h = selection.h;
-
-    if (selection.inMove) {
-      saveSelection.data = selection.data;
-    } else {
-      saveSelection.data = [];
-      getPixels(selection.x, selection.y, selection.x+selection.w, selection.y+selection.h, (x, y) => {
-        saveSelection.data.push( 
-          layers.value[currentLayer.value].pixels[y * canvasWidth.value + x] || 
-          "#0000" 
-        );
+    if (selection.w == -1) {
+      Object.assign(saveSelection, {
+        x: 0,
+        y: 0,
+        w: canvasWidth.value-1,
+        h: canvasHeight.value-1,
+        data: [...layers.value[currentLayer.value].pixels]
       });
+    } else {
+      Object.assign(saveSelection, {
+        x: selection.x,
+        y: selection.y,
+        w: selection.w,
+        h: selection.h
+      });
+
+      if (selection.inMove) {
+        saveSelection.data = selection.data;
+      } else {
+        saveSelection.data = [];
+        getPixels(selection.x, selection.y, selection.x+selection.w, selection.y+selection.h, (x, y) => {
+          saveSelection.data.push( 
+            layers.value[currentLayer.value].pixels[y * canvasWidth.value + x] || 
+            "#0000" 
+          );
+        });
+      }
     }
   }
 
@@ -519,6 +539,7 @@
   }
 
   function selectionRotate90() {
+    if (selection.w == -1) selectAll();
     if (!selection.inMove) {
       cutSelection();
       selection.inMove = true;
@@ -542,6 +563,7 @@
   }
 
   function flipSelectionV() {
+    if (selection.w == -1) selectAll();
     if (!selection.inMove) {
       cutSelection();
       selection.inMove = true;
@@ -550,7 +572,7 @@
     for (let i = 0; i < selection.data.length; i += selection.w+1) {
       selection.data.splice(i, selection.w+1, ...selection.data.slice(i, selection.w+i+1).reverse());
     }
-    
+
     placeSelection(true);
   }
 
@@ -939,7 +961,7 @@
         }
         break;
       case "Select All":
-        setSelection(0, 0, canvasWidth.value-1, canvasHeight.value-1);
+        selectAll();
         break;
       case "Cut":
         copySelection();
@@ -956,9 +978,11 @@
         }
         break;
       case "Rotate 90°":
+        selectedTool.value = 3;
         selectionRotate90();
         break;
       case "Flip Vertical":
+        selectedTool.value = 3;
         flipSelectionV();
         break;
       case "Zoom Out":

@@ -48,7 +48,12 @@ export const menuItems = [
   ],
   ["Edit", 
     ["Undo", "Ctrl + Z"],
-    ["Redo", "Shift + Ctrl + Z"]
+    ["Redo", "Shift + Ctrl + Z"],
+    ["Cut", "Ctrl + X"],
+    ["Copy", "Ctrl + C"],
+    ["Paste", "Ctrl + V"],
+    ["Rotate 90°", "Ctrl + R"],
+    ["Flip Vertical", ""]
   ],
   ["Layer", 
     ["Add", "Alt + N"],
@@ -59,12 +64,7 @@ export const menuItems = [
   ["Select", 
     ["Apply Transform", "Enter"],
     ["Select All", "Ctrl + A"],
-    ["Deselect", "Ctrl + D"],
-    ["Cut", "Ctrl + X"],
-    ["Copy", "Ctrl + C"],
-    ["Paste", "Ctrl + V"],
-    ["Rotate 90°", "Ctrl + R"],
-    ["Flip Vertical", ""]
+    ["Deselect", "Ctrl + D"]
   ],
   ["View", 
     ["Zoom In", "Ctrl + Add"], 
