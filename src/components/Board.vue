@@ -541,6 +541,19 @@
     placeSelection(true);
   }
 
+  function flipSelectionV() {
+    if (!selection.inMove) {
+      cutSelection();
+      selection.inMove = true;
+    }
+
+    for (let i = 0; i < selection.data.length; i += selection.w+1) {
+      selection.data.splice(i, selection.w+1, ...selection.data.slice(i, selection.w+i+1).reverse());
+    }
+    
+    placeSelection(true);
+  }
+
   function drawLine(x0, y0, x1, y1, color, prev=false) {
     const perfect = tools[selectedTool.value].flags["Perpendicular"];
 
@@ -942,8 +955,11 @@
           pasteSelection();
         }
         break;
-      case "Rotate 90deg":
+      case "Rotate 90°":
         selectionRotate90();
+        break;
+      case "Flip Vertical":
+        flipSelectionV();
         break;
       case "Zoom Out":
         canvasScale.value = Math.max(canvasScale.value - 0.2, minCanvasScale);
