@@ -53,7 +53,8 @@ export const menuItems = [
     ["Copy", "Ctrl + C"],
     ["Paste", "Ctrl + V"],
     ["Rotate 90°", "Ctrl + R"],
-    ["Flip Vertical", ""]
+    ["Flip Horizontal", "Shift + H"],
+    ["Flip Vertical", "Shift + V"]
   ],
   ["Layer", 
     ["Add", "Alt + N"],

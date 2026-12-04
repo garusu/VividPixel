@@ -576,6 +576,25 @@
     placeSelection(true);
   }
 
+  function flipSelectionH() {
+    if (selection.w == -1) selectAll();
+    if (!selection.inMove) {
+      cutSelection();
+      selection.inMove = true;
+    }
+
+    for (let x = 0; x <= selection.w; x++) {
+      for (let y = 0; y < Math.floor((selection.h+1) / 2); y++) {
+        let a = y * (selection.w+1) + x;
+        let b = (selection.h - y) * (selection.w+1) + x;
+
+        [selection.data[a], selection.data[b]] = [selection.data[b], selection.data[a]];
+      }
+    }
+
+    placeSelection(true);
+  }
+
   function drawLine(x0, y0, x1, y1, color, prev=false) {
     const perfect = tools[selectedTool.value].flags["Perpendicular"];
 
@@ -985,6 +1004,10 @@
         selectedTool.value = 3;
         flipSelectionV();
         break;
+      case "Flip Horizontal":
+        selectedTool.value = 3;
+        flipSelectionH();
+        break; 
       case "Zoom Out":
         canvasScale.value = Math.max(canvasScale.value - 0.2, minCanvasScale);
         break;
