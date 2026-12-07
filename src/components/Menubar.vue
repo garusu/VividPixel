@@ -12,10 +12,10 @@
   }
 
   onMounted(() => {
-    document.addEventListener('click', handleClick);
+    document.addEventListener('pointerdown', handleClick);
   })
   onUnmounted(() => {
-    document.removeEventListener('click', handleClick);
+    document.removeEventListener('pointerdown', handleClick);
   })
 </script>
 
@@ -33,20 +33,29 @@
         :class="{ visible: selectedItem === index}"
         class="dropdown"
       >
-        <button 
-          v-for="drop in item.slice(1)" 
-          @click="runFunc = drop[0]" 
-          :disabled="drop?.[2]"
+        <template
+          v-for="drop in item.slice(1)"
         >
-          {{ drop[0] }}
-          <span class="shortcut">{{ drop[1] }}</span>
-        </button>
+          <hr v-if="drop[0] == '-'">
+          <button
+            v-else
+            @click="runFunc = drop[0]" 
+            :disabled="drop?.[2]"
+          >
+            {{ drop[0] }}
+            <span class="shortcut">{{ drop[1] }}</span>
+          </button>
+        </template>
       </div>
     </div>
   </div>
 </template>
 
 <style scoped>
+  hr {
+    margin: 2px 0;
+    border: 1px var(--bar-dark) solid;
+  }
   #menubar {
     display: flex;
     background-color: var(--bar-bg);
