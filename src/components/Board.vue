@@ -143,8 +143,10 @@
               : -1)
           .filter(index => index !== -1)
       );
+      if (layers.value[currentLayer.value].history.at(-1) != 0) {
+        layers.value[currentLayer.value].undoHistory = [];
+      }
       layers.value[currentLayer.value].updateBackup();
-      layers.value[currentLayer.value].undoHistory = [];
     }
   }
 

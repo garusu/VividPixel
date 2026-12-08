@@ -26,9 +26,9 @@ class Layer {
       this.undoHistory.push(this.history.at(-1))
       this.history.at(-1).forEach(item => {
         this.pixels[item[0]] = item[1];
-      })
+      });
       this.history.pop();
-      this.updateBackup()
+      this.updateBackup();
     }
   }
   redo() {
@@ -36,9 +36,9 @@ class Layer {
       this.history.push(this.undoHistory.at(-1))
       this.undoHistory.at(-1).forEach(item => {
         this.pixels[item[0]] = item[2];
-      })
+      });
       this.undoHistory.pop();
-      this.updateBackup()
+      this.updateBackup();
     }
   }
   softReset() {
