@@ -24,7 +24,8 @@
     runErrorMessage,
     runExport,
     hexToRgba,
-    rgbaToHex
+    rgbaToHex,
+    ratio
   } from './store.js';
 
   import { 
@@ -865,15 +866,6 @@
     img.src = urlImg;
   }
 
-  const ratio = computed(() => {
-    const max = Math.max(canvasWidth.value, canvasHeight.value);
-
-    return {  
-      width: canvasWidth.value / max * originalScale,
-      height: canvasHeight.value / max * originalScale
-    }
-  })
-
   const pixelSize = computed(() => {
     return {  
       width: originalScale / canvasHeight.value,
@@ -1034,8 +1026,8 @@
       id="box"
       :style="{
         transform: `translate(${canvasPos.x}px, ${canvasPos.y}px) scale(${canvasScale})`,
-        width: ratio.width + 'px',
-        height: ratio.height + 'px'
+        width: ratio.width * originalScale + 'px',
+        height: ratio.height * originalScale + 'px'
       }"
     >
       <svg>

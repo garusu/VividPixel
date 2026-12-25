@@ -109,6 +109,15 @@ export const tools = [
   (new Tool("Drag", "drag.svg", "G"))
 ];
 
+export const ratio = computed(() => {
+  const max = Math.max(canvasWidth.value, canvasHeight.value);
+
+  return {  
+    width: canvasWidth.value / max,
+    height: canvasHeight.value / max
+  }
+})
+
 function handleKeyDown(event) {
   if (
     event.target.isContentEditable || 

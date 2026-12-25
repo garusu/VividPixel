@@ -5,7 +5,8 @@
     canvasHeight,
     runExport,
     fileName,
-    fileFormat
+    fileFormat,
+    ratio
   } from '../store.js';
 
   import Slider from '../Slider.vue';
@@ -46,6 +47,10 @@
         ref="previewExportCanvas" 
         :width="canvasWidth" 
         :height="canvasHeight"
+        :style="{
+          width: ratio.width * 100 + '%',
+          height: ratio.height * 100 + '%'
+        }"
       ></canvas>
     </div>
     <div id="inputs">
@@ -77,10 +82,6 @@
 </template>
 
 <style scoped>
-  canvas {
-    width: 100%;
-    height: 100%;
-  }
   select {
     width: 100%;
     padding: 8px 10px;
@@ -108,6 +109,7 @@
       inset: 0;
       image-rendering: pixelated;
       border-radius: 7px;
+      margin: auto;
     }
   }
   #create-btn {
