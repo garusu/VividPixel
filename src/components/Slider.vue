@@ -70,6 +70,7 @@
     position: relative;
     width: 100%;
     height: 14px;
+    touch-action: none;
 
     .slider-color {
       position: absolute;

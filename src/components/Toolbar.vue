@@ -20,7 +20,7 @@
 <style scoped>
   #toolbar {
     display: inline-flex;
-    position: relative;
+    position: absolute;
     flex-direction: column;
     overflow: hidden;
     margin: 7px;

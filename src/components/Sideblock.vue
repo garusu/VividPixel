@@ -41,4 +41,9 @@
   .active {
     background-color: var(--bar-bg);
   }
+  @media (max-width: 768px) {
+    .block {
+      padding: 30px 30px 0 30px;
+    }
+  }
 </style>

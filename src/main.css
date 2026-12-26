@@ -113,3 +113,18 @@ input[type="text"] {
     flex: 1;
   }
 }
+@media (max-width: 768px) {
+  #window #settings {
+    flex-direction: column;
+  }
+  #window #inputs h2 {
+    display: none;
+  }
+  #window #preview {
+    margin: 0 10%;
+  }
+  #window #create-btn {
+    flex-shrink: 0;
+    margin-bottom: 15px;
+  }
+}

@@ -51,7 +51,7 @@
 
   const canvasPos = reactive({
     x: 400,
-    y: -200
+    y: 200
   });
 
   let offset = [0, 0];
@@ -95,6 +95,10 @@
     ctx = canvas.value.getContext('2d');
     previewCtx = previewCanvas.value.getContext('2d');
     prepareСanvas(false);
+
+    const canvasRect = canvas.value.getBoundingClientRect();
+    canvasPos.x = Math.round((window.innerWidth - canvasRect.width) / 2);
+    canvasPos.y = Math.round((window.innerHeight - canvasRect.height) / 2);
 
     window.addEventListener("pointerup", mouseUp);
   })
@@ -1083,7 +1087,19 @@
   }
   #board {
     position: relative;
-    height: 100%;
-    flex: 1;
+    overflow: clip;
+    min-height: 0;
+    min-width: 0;
+  }
+  #box {
+    position: absolute;
+    touch-action: none;
+  }
+  @media (max-width: 768px) {
+    #board {
+      flex: 0 0 100%;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+    }
   }
 </style>

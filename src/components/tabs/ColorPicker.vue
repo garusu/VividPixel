@@ -209,6 +209,7 @@
   #color {
     width: 100%;
     aspect-ratio: 3 / 2;
+    touch-action: none;
     background: 
       linear-gradient(to top, black, transparent), 
       linear-gradient(to right, white, transparent);

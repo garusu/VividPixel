@@ -26,10 +26,15 @@
   })
 
   onMounted(() => {
-    const windowRect = windowElem.value.getBoundingClientRect();
+    if (window.matchMedia('(max-width: 768px)').matches) {
+      x.value = 0;
+      y.value = 0;
+    } else {
+      const windowRect = windowElem.value.getBoundingClientRect();
 
-    x.value = (window.innerWidth - windowRect.width) / 2;
-    y.value = (window.innerHeight - windowRect.height) / 2;
+      x.value = (window.innerWidth - windowRect.width) / 2;
+      y.value = (window.innerHeight - windowRect.height) / 2;
+    }
   })
 
 
@@ -113,6 +118,8 @@
     background-color: var(--bar-dark);
     border: 1px solid var(--bar-dark);
     border-radius: 4px;
+    touch-action: none;
+    overflow: clip;
   }
   #titlebar {
     width: 100%;
@@ -168,5 +175,24 @@
     padding: 10px;
     border-bottom-right-radius: 3px;
     background-color: var(--bar-bg);
+  }
+  @media (max-width: 768px) {
+    #window {
+      position: fixed;
+    }
+    #block {
+      width: 100%;
+      height: 100%;
+    }
+    #window-block {
+      padding: 20px;
+      overflow-y: auto;
+    }
+    #main {
+      height: 100%;
+    }
+    #tabs {
+      display: none;
+    }
   }
 </style>

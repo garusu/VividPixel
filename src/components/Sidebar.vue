@@ -26,9 +26,16 @@
 <style scoped>
   #sidebar {
     display: flex;
-    width: 350px;
     flex-wrap: wrap;
-    height: 100%;
+    min-height: 0;
+    min-width: 0;
     z-index: 1;
+  }
+  @media (max-width: 768px) {
+    #sidebar {
+      flex: 0 0 100%;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+    }
   }
 </style>

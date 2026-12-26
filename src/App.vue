@@ -18,10 +18,18 @@
 
 <style scoped>
   #block {
-    flex: 1;
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 350px;
     min-height: 0;
-    width: 100%;
+    flex: 1;
+  }
+  @media (max-width: 768px) {
+    #block {
+      display: flex;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      overscroll-behavior-x: contain;
+    }
   }
 </style>
